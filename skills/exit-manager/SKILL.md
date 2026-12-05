@@ -11,7 +11,7 @@ Evaluates open positions against multiple exit criteria and produces a sell/hold
 
 - **Stop Loss**: Fixed percentage below entry price
 - **Take Profit**: Fixed percentage above entry price (risk/reward ratio)
-- **Trailing Stop**: Dynamic stop that follows price upward
+- **Trailing Stop**: Dynamic stop that follows price upward (activates only after price moves up by at least trail_pct from entry)
 - **Timeout**: Close positions held longer than N days without sufficient profit
 - **Regime Exit**: Close all positions if market breadth drops below critical level
 - **Drawdown Exit**: Close position if unrealized loss exceeds threshold
@@ -76,7 +76,7 @@ For each position, check in order (first trigger wins):
 1. **Regime Exit**: If breadth < critical threshold → SELL ALL
 2. **Stop Loss**: If current_price ≤ entry × (1 - stop_pct) → SELL
 3. **Position Drawdown**: If unrealized_plpc ≤ drawdown_threshold → SELL
-4. **Trailing Stop**: If current_price ≤ highest_price × (1 - trail_pct) → SELL
+4. **Trailing Stop**: If current_price ≤ highest_price × (1 - trail_pct) AND highest > entry × (1 + trail_pct) → SELL
 5. **Take Profit**: If current_price ≥ entry × (1 + target_pct) → SELL
 6. **Timeout**: If days_held ≥ timeout_days AND profit < min_profit_pct → SELL
 7. **HOLD**: If none of the above → HOLD

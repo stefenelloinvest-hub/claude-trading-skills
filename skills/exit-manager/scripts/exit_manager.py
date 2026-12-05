@@ -141,7 +141,7 @@ def evaluate_position(pos, rules, breadth_score=None, cooldown_days=0):
         reason = "drawdown_exit"
 
     # 4. Trailing stop
-    elif current <= trailing_stop and highest > entry:
+    elif current <= trailing_stop and highest > entry * (1 + rules["trail_pct"]):
         decision = "SELL"
         reason = "trailing_stop"
 
